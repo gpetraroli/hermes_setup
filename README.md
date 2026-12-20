@@ -53,6 +53,15 @@ services:
       - ~/projects/sandbox:/workspace/sandbox:rw
 ```
 
+The last part of each line is the access mode inside the container:
+
+| Suffix | Mode | What Hermes can do |
+| --- | --- | --- |
+| `:ro` | Read-only | Read files and list the folder. It cannot create, edit, or delete anything there. |
+| `:rw` | Read/write | Read files and also create, edit, and delete them. Changes are written back to the host folder. |
+
+Use `:ro` for source code, notes, or anything you do not want the agent to change. Use `:rw` only for folders where the agent is allowed to write, such as a sandbox or a shared drop folder. If you omit the suffix, Docker mounts the folder as read/write.
+
 Apply the list with:
 
 ```bash
